@@ -2,9 +2,7 @@
 -- Сначала создайте пустые таблицы из studio_crm.sql на отдельном тестовом сервере.
 -- ВНИМАНИЕ: studio_crm.sql пересоздаёт таблицы. Не запускайте его на рабочей базе.
 -- Этот файл запускайте целиком в MySQL Workbench с правами на создание и удаление процедуры.
--- Вход в CRM: demo_admin, demo_manager, demo_anna, demo_maria, demo_daria.
--- Пароль всех демонстрационных учётных записей: StudioDemo!42
--- Это не пароль MySQL. Не используйте эти аккаунты в рабочей системе.
+-- Только для учебной установки. Данные входа передаются отдельно.
 
 USE studio_crm;
 SET NAMES utf8mb4;
@@ -42,11 +40,11 @@ BEGIN
 
   -- В таблице users хранятся хеши BCrypt с отдельной солью для каждого пользователя.
   INSERT INTO users (id_user, full_name, login, password_hash, `role`, id_master) VALUES
-    (1, 'Орлова Алиса', 'demo_admin', '$2a$11$bG.SY.fwV3vL27GRqkn9be2xCjzTmRvjFhwUX2bPYo6AAVzDP3XPe', 'Администратор', NULL),
-    (2, 'Белов Денис', 'demo_manager', '$2a$11$7WRlBUJ/6JIUAuUIsXn9WesUTOOYE6OW0lZ3b0A3M7KvSZiC9k9Gq', 'Руководитель', NULL),
-    (3, 'Анна Волкова', 'demo_anna', '$2a$11$wXR/a/dw3D.We0CfxCBq8Ox4nRUTWfzhuPj3LukeMMWAMqQ3zUM1.', 'Мастер', 1),
-    (4, 'Мария Соколова', 'demo_maria', '$2a$11$pKs0ARamJj/K1tLreOaYXeIIGM.IX5p72h/PMIieM/kX7u0YvvTD.', 'Мастер', 2),
-    (5, 'Дарья Морозова', 'demo_daria', '$2a$11$ldB78mvucc8qhMvV288GbufgK7LC22cx/JVpwtgiAbqAoT0qNQhlS', 'Мастер', 3);
+    (1, 'Иванова Анна', 'admin', '$2a$11$2pL1BKK3KcFHuOFkmFU4Eexniz6J9jmdslmAf4JXhKT72JcvOPxEK', 'Администратор', NULL),
+    (2, 'Елена Смирнова', 'manager', '$2a$11$m79Z1DMW/KW.kUw.aq3xdeayl9SPs6GpeIuoEh/9ghdt9XfZJNBa2', 'Руководитель', NULL),
+    (3, 'Анна Волкова', 'master', '$2a$11$EONqrqM2/FGk5j2fQmN4z.k4OyVhxoF0QXjMtE35OnBlnMSCziGLW', 'Мастер', 1),
+    (4, 'Мария Соколова', 'master2', '$2a$11$pl5MHSeJgR66H9ajai9.ie2MSUc.Ga.bmsd6iyVSEfgLiSMomaAS2', 'Мастер', 2),
+    (5, 'Дарья Морозова', 'master3', '$2a$11$hbVKT5f0QCGvmsuXvyYusubodwYbaHUKSa4iPLL6wjSQEOrgBSSuK', 'Мастер', 3);
 
   INSERT INTO services (id_service, service_name, price, duration, is_archived) VALUES
     (1, 'Маникюр', 1500, 60, 0),
